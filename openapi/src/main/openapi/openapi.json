@@ -652,8 +652,8 @@
     },
     "/v2/locations": {
       "get": {
-        "description": "List all the locations that can be seen by the API token.\n\nRequire at least the `Read` role on any team.",
-        "summary": "List all the locations that can be seen by the API token",
+        "description": "List all the locations that can be seen by the API token or the OAuth access token.\n\nRequire at least the `Read` role on any team.",
+        "summary": "List all the locations that can be seen by the API token or the OAuth access token",
         "operationId": "LocationReadAll",
         "parameters": [
           {
@@ -765,8 +765,8 @@
     },
     "/v2/packages": {
       "get": {
-        "description": "List all the packages that can be seen by the API token.\n\nRequire at least the `Read` role on a team to see its packages; others are omitted.",
-        "summary": "List all the packages that can be seen by the API token",
+        "description": "List all the packages that can be seen by the API token or the OAuth access token.\n\nRequire at least the `Read` role on a team to see its packages; others are omitted.",
+        "summary": "List all the packages that can be seen by the API token or the OAuth access token",
         "operationId": "PackageReadAll",
         "responses": {
           "200": {
@@ -2338,8 +2338,8 @@
     },
     "/v2/source-repositories": {
       "get": {
-        "description": "List all the Source Repositories that can be seen by the API token.\n\nRequire at least the `Read` role on a team to see its source repositories; others are omitted.",
-        "summary": "List all the Source Repositories that can be seen by the API token",
+        "description": "List all the Source Repositories that can be seen by the API token or the OAuth access token.\n\nRequire at least the `Read` role on a team to see its source repositories; others are omitted.",
+        "summary": "List all the Source Repositories that can be seen by the API token or the OAuth access token",
         "operationId": "SourceRepositoryReadAll",
         "responses": {
           "200": {
@@ -2749,8 +2749,8 @@
     },
     "/v2/sso-groups": {
       "get": {
-        "description": "List all the SSO Groups that can be seen by the API token.\n\nRequire the `Administrate` role at the global level or on a team to see its SSO groups; others are omitted.",
-        "summary": "List all the SSO Groups that can be seen by the API token",
+        "description": "List all the SSO Groups that can be seen by the API token or the OAuth access token.\n\nRequire the `Administrate` role at the global level or on a team to see its SSO groups; others are omitted.",
+        "summary": "List all the SSO Groups that can be seen by the API token or the OAuth access token",
         "operationId": "SsoGroupReadAll",
         "responses": {
           "200": {
@@ -3277,8 +3277,8 @@
     },
     "/v2/teams": {
       "get": {
-        "description": "List all the teams that can be seen by the API token.\n\nRequire at least the `Read` role on a team to see it; others are omitted.",
-        "summary": "List all the teams that can be seen by the API token",
+        "description": "List all the teams that can be seen by the API token or the OAuth access token.\n\nRequire at least the `Read` role on a team to see it; others are omitted.",
+        "summary": "List all the teams that can be seen by the API token or the OAuth access token",
         "operationId": "TeamReadAll",
         "responses": {
           "200": {
@@ -3923,8 +3923,8 @@
     },
     "/v2/tests": {
       "get": {
-        "description": "List all the tests that can be seen by the API token.\n\nRequire at least the `Read` role on the team of the test's package or source repository; others are omitted.",
-        "summary": "List all the tests that can be seen by the API token",
+        "description": "List all the tests that can be seen by the API token or the OAuth access token.\n\nRequire at least the `Read` role on the team of the test's package or source repository; others are omitted.",
+        "summary": "List all the tests that can be seen by the API token or the OAuth access token",
         "operationId": "TestReadAll",
         "parameters": [
           {
@@ -4592,8 +4592,8 @@
     },
     "/v2/users": {
       "get": {
-        "description": "List all the users that can be seen by the API token.\n\nRequire the `Read` role at the global level or on any team.\nRequire the SSO Group Mapping feature to be disabled.",
-        "summary": "List all the users that can be seen by the API token",
+        "description": "List all the users that can be seen by the API token or the OAuth access token.\n\nRequire the `Read` role at the global level or on any team.\nRequire the SSO Group Mapping feature to be disabled.",
+        "summary": "List all the users that can be seen by the API token or the OAuth access token",
         "operationId": "UserReadAll",
         "parameters": [
           {
