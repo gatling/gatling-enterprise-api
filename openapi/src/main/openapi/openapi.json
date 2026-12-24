@@ -6849,10 +6849,18 @@
             "items": {
               "$ref": "#/components/schemas/AssertionResponse"
             }
+          },
+          "slos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SloResultV2Dto"
+            },
+            "description": "The SLOs of the run, with their results.\nWhen the test has SLOs, they replace the SLOs and the assertions of the simulation.\nWith the new SLO behavior of the test, the SLOs of the test can fail the run. With the previous SLO behavior, they only warn.\nA run that ended before Gatling Enterprise stored the SLO results gives its assertion results as SLOs."
           }
         },
         "required": [
-          "assertions"
+          "assertions",
+          "slos"
         ]
       },
       "RunConfigurationDetails": {
@@ -7192,6 +7200,900 @@
         },
         "required": [
           "timeline"
+        ]
+      },
+      "SloBetweenConditionV2Dto": {
+        "type": "object",
+        "properties": {
+          "lowerBound": {
+            "type": "number",
+            "format": "double"
+          },
+          "upperBound": {
+            "type": "number",
+            "format": "double"
+          },
+          "inclusive": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "inclusive",
+          "lowerBound",
+          "upperBound"
+        ]
+      },
+      "SloBrowserFilterV2Dto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "page": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "group": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "SloConditionV2Dto": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SloConditionV2DtoLt"
+          },
+          {
+            "$ref": "#/components/schemas/SloConditionV2DtoLte"
+          },
+          {
+            "$ref": "#/components/schemas/SloConditionV2DtoGt"
+          },
+          {
+            "$ref": "#/components/schemas/SloConditionV2DtoGte"
+          },
+          {
+            "$ref": "#/components/schemas/SloConditionV2DtoIs"
+          },
+          {
+            "$ref": "#/components/schemas/SloConditionV2DtoBetween"
+          },
+          {
+            "$ref": "#/components/schemas/SloConditionV2DtoIn"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "in": "#/components/schemas/SloConditionV2DtoIn",
+            "is": "#/components/schemas/SloConditionV2DtoIs",
+            "gte": "#/components/schemas/SloConditionV2DtoGte",
+            "lte": "#/components/schemas/SloConditionV2DtoLte",
+            "between": "#/components/schemas/SloConditionV2DtoBetween",
+            "lt": "#/components/schemas/SloConditionV2DtoLt",
+            "gt": "#/components/schemas/SloConditionV2DtoGt"
+          }
+        }
+      },
+      "SloConditionV2DtoBetween": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloBetweenConditionV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloConditionV2DtoMixin"
+          }
+        ]
+      },
+      "SloConditionV2DtoGt": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloValueConditionV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloConditionV2DtoMixin"
+          }
+        ]
+      },
+      "SloConditionV2DtoGte": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloValueConditionV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloConditionV2DtoMixin"
+          }
+        ]
+      },
+      "SloConditionV2DtoIn": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloInConditionV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloConditionV2DtoMixin"
+          }
+        ]
+      },
+      "SloConditionV2DtoIs": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloValueConditionV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloConditionV2DtoMixin"
+          }
+        ]
+      },
+      "SloConditionV2DtoLt": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloValueConditionV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloConditionV2DtoMixin"
+          }
+        ]
+      },
+      "SloConditionV2DtoLte": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloValueConditionV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloConditionV2DtoMixin"
+          }
+        ]
+      },
+      "SloConditionV2DtoMixin": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "SloCountV2Dto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SloStatusV2Dto"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "SloDefinitionV2Dto": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "$ref": "#/components/schemas/SloScopeV2Dto"
+          },
+          "measure": {
+            "$ref": "#/components/schemas/SloMeasureV2Dto"
+          },
+          "condition": {
+            "$ref": "#/components/schemas/SloConditionV2Dto"
+          },
+          "period": {
+            "$ref": "#/components/schemas/SloPeriodV2Dto"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/SloSeverityV2Dto"
+          },
+          "requiredPercent": {
+            "type": "number",
+            "description": "The percentage of the intervals with samples that must meet the condition. 100 on the whole run.",
+            "format": "double"
+          }
+        },
+        "required": [
+          "condition",
+          "measure",
+          "period",
+          "requiredPercent",
+          "scope",
+          "severity"
+        ]
+      },
+      "SloGroupV2Dto": {
+        "type": "object",
+        "properties": {
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "groups"
+        ]
+      },
+      "SloInConditionV2Dto": {
+        "type": "object",
+        "properties": {
+          "elements": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        },
+        "required": [
+          "elements"
+        ]
+      },
+      "SloMeasureV2Dto": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SloMeasureV2DtoResponseTime"
+          },
+          {
+            "$ref": "#/components/schemas/SloMeasureV2DtoCount"
+          },
+          {
+            "$ref": "#/components/schemas/SloMeasureV2DtoPercent"
+          },
+          {
+            "$ref": "#/components/schemas/SloMeasureV2DtoMeanPerSecond"
+          },
+          {
+            "$ref": "#/components/schemas/SloMeasureV2DtoDuration"
+          },
+          {
+            "$ref": "#/components/schemas/SloMeasureV2DtoActiveTime"
+          },
+          {
+            "$ref": "#/components/schemas/SloMeasureV2DtoVital"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "count": "#/components/schemas/SloMeasureV2DtoCount",
+            "activeTime": "#/components/schemas/SloMeasureV2DtoActiveTime",
+            "percent": "#/components/schemas/SloMeasureV2DtoPercent",
+            "duration": "#/components/schemas/SloMeasureV2DtoDuration",
+            "meanPerSecond": "#/components/schemas/SloMeasureV2DtoMeanPerSecond",
+            "responseTime": "#/components/schemas/SloMeasureV2DtoResponseTime",
+            "vital": "#/components/schemas/SloMeasureV2DtoVital"
+          }
+        }
+      },
+      "SloMeasureV2DtoActiveTime": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloStatMeasureV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloMeasureV2DtoMixin"
+          }
+        ]
+      },
+      "SloMeasureV2DtoCount": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloCountV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloMeasureV2DtoMixin"
+          }
+        ]
+      },
+      "SloMeasureV2DtoDuration": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloStatMeasureV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloMeasureV2DtoMixin"
+          }
+        ]
+      },
+      "SloMeasureV2DtoMeanPerSecond": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloNoFieldV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloMeasureV2DtoMixin"
+          }
+        ]
+      },
+      "SloMeasureV2DtoMixin": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "SloMeasureV2DtoPercent": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloCountV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloMeasureV2DtoMixin"
+          }
+        ]
+      },
+      "SloMeasureV2DtoResponseTime": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloResponseTimeV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloMeasureV2DtoMixin"
+          }
+        ]
+      },
+      "SloMeasureV2DtoVital": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloVitalV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloMeasureV2DtoMixin"
+          }
+        ]
+      },
+      "SloNoFieldV2Dto": {
+        "type": "object"
+      },
+      "SloOutcomeStatusV2Dto": {
+        "type": "string",
+        "enum": [
+          "met",
+          "notMet",
+          "unresolved",
+          "notEvaluated"
+        ]
+      },
+      "SloOutcomeV2Dto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SloOutcomeStatusV2Dto"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SloPathOutcomeV2Dto"
+            },
+            "description": "One result for each path of the scope. Empty when the SLO is unresolved or not evaluated, or for the runs that stored the met percent only."
+          },
+          "error": {
+            "type": "string",
+            "description": "The reason of an unresolved SLO."
+          },
+          "metPercent": {
+            "type": "number",
+            "description": "The lowest met percent of the paths of the scope. Absent when no path has samples, or when the SLO is unresolved or not evaluated.",
+            "format": "double"
+          },
+          "coverage": {
+            "type": "number",
+            "description": "The lowest percentage of the intervals with samples of the paths of the scope. Absent without paths.",
+            "format": "double"
+          },
+          "meanSamplesPerInterval": {
+            "type": "number",
+            "description": "The lowest mean number of samples per interval of the paths of the scope. A percentile on an interval with fewer than 20 samples gives the value of\nits slowest sample. Absent for a whole-run SLO, and for the runs that stored the met percent only.",
+            "format": "double"
+          }
+        },
+        "required": [
+          "paths",
+          "status"
+        ]
+      },
+      "SloPathOutcomeV2Dto": {
+        "type": "object",
+        "properties": {
+          "isMet": {
+            "type": "boolean"
+          },
+          "intervalCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sampledIntervalCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "failedIntervalCount": {
+            "type": "integer",
+            "description": "The number of intervals with samples that do not meet the condition.",
+            "format": "int32"
+          },
+          "coverage": {
+            "type": "number",
+            "description": "The percentage of the intervals that have samples.",
+            "format": "double"
+          },
+          "path": {
+            "$ref": "#/components/schemas/SloPathV2Dto"
+          },
+          "actualValue": {
+            "type": "number",
+            "description": "The value of the measure on the whole run, for a whole-run SLO.",
+            "format": "double"
+          },
+          "metPercent": {
+            "type": "number",
+            "description": "The percentage of the intervals with samples that meet the condition. Absent when no interval has samples.",
+            "format": "double"
+          },
+          "meanSamplesPerInterval": {
+            "type": "number",
+            "description": "The mean number of samples in the intervals with samples. Absent for a whole-run SLO, and when no interval has samples.",
+            "format": "double"
+          }
+        },
+        "required": [
+          "coverage",
+          "failedIntervalCount",
+          "intervalCount",
+          "isMet",
+          "sampledIntervalCount"
+        ]
+      },
+      "SloPathV2Dto": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SloPathV2DtoAllRequests"
+          },
+          {
+            "$ref": "#/components/schemas/SloPathV2DtoRequest"
+          },
+          {
+            "$ref": "#/components/schemas/SloPathV2DtoGroup"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "allRequests": "#/components/schemas/SloPathV2DtoAllRequests",
+            "request": "#/components/schemas/SloPathV2DtoRequest",
+            "group": "#/components/schemas/SloPathV2DtoGroup"
+          }
+        }
+      },
+      "SloPathV2DtoAllRequests": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloNoFieldV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloPathV2DtoMixin"
+          }
+        ]
+      },
+      "SloPathV2DtoGroup": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloGroupV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloPathV2DtoMixin"
+          }
+        ]
+      },
+      "SloPathV2DtoMixin": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "SloPathV2DtoRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloRequestV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloPathV2DtoMixin"
+          }
+        ]
+      },
+      "SloPercentileV2Dto": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      },
+      "SloPeriodV2Dto": {
+        "type": "string",
+        "description": "The period on which an SLO checks its condition. An interval is one minute.",
+        "enum": [
+          "wholeRun",
+          "everyMinute"
+        ]
+      },
+      "SloRequestOrGroupV2Dto": {
+        "type": "object",
+        "properties": {
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "parts"
+        ]
+      },
+      "SloRequestV2Dto": {
+        "type": "object",
+        "properties": {
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "groups",
+          "name"
+        ]
+      },
+      "SloResponseTimeV2Dto": {
+        "type": "object",
+        "properties": {
+          "stat": {
+            "$ref": "#/components/schemas/SloStatV2Dto"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SloStatusV2Dto"
+          }
+        },
+        "required": [
+          "stat",
+          "status"
+        ]
+      },
+      "SloResultV2Dto": {
+        "type": "object",
+        "description": "An SLO of the run, with its result. The result is absent until the end of the run.\n\nGatling Enterprise can add members to the unions and the enums of an SLO and of its result. Examples are a new scope, measure or status.\nAccept an unknown \"type\" or enum value. Ignore this SLO, or show it as unknown.",
+        "properties": {
+          "slo": {
+            "$ref": "#/components/schemas/SloDefinitionV2Dto"
+          },
+          "result": {
+            "$ref": "#/components/schemas/SloOutcomeV2Dto"
+          }
+        },
+        "required": [
+          "slo"
+        ]
+      },
+      "SloScopeV2Dto": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoRequests"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoForEachRequest"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoRequest"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoGroup"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoForEachGroup"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoRequestOrGroup"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoBrowserSteps"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoBrowserWebVitals"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoBrowserApiCalls"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "requestOrGroup": "#/components/schemas/SloScopeV2DtoRequestOrGroup",
+            "browserApiCalls": "#/components/schemas/SloScopeV2DtoBrowserApiCalls",
+            "requests": "#/components/schemas/SloScopeV2DtoRequests",
+            "group": "#/components/schemas/SloScopeV2DtoGroup",
+            "forEachRequest": "#/components/schemas/SloScopeV2DtoForEachRequest",
+            "forEachGroup": "#/components/schemas/SloScopeV2DtoForEachGroup",
+            "request": "#/components/schemas/SloScopeV2DtoRequest",
+            "browserSteps": "#/components/schemas/SloScopeV2DtoBrowserSteps",
+            "browserWebVitals": "#/components/schemas/SloScopeV2DtoBrowserWebVitals"
+          }
+        }
+      },
+      "SloScopeV2DtoBrowserApiCalls": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloBrowserFilterV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoMixin"
+          }
+        ]
+      },
+      "SloScopeV2DtoBrowserSteps": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloBrowserFilterV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoMixin"
+          }
+        ]
+      },
+      "SloScopeV2DtoBrowserWebVitals": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloBrowserFilterV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoMixin"
+          }
+        ]
+      },
+      "SloScopeV2DtoForEachGroup": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloNoFieldV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoMixin"
+          }
+        ]
+      },
+      "SloScopeV2DtoForEachRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloNoFieldV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoMixin"
+          }
+        ]
+      },
+      "SloScopeV2DtoGroup": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloGroupV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoMixin"
+          }
+        ]
+      },
+      "SloScopeV2DtoMixin": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "SloScopeV2DtoRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloRequestV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoMixin"
+          }
+        ]
+      },
+      "SloScopeV2DtoRequestOrGroup": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloRequestOrGroupV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoMixin"
+          }
+        ]
+      },
+      "SloScopeV2DtoRequests": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloNoFieldV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloScopeV2DtoMixin"
+          }
+        ]
+      },
+      "SloSeverityV2Dto": {
+        "type": "string",
+        "enum": [
+          "fail",
+          "warn"
+        ]
+      },
+      "SloStatMeasureV2Dto": {
+        "type": "object",
+        "properties": {
+          "stat": {
+            "$ref": "#/components/schemas/SloStatV2Dto"
+          }
+        },
+        "required": [
+          "stat"
+        ]
+      },
+      "SloStatV2Dto": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SloStatV2DtoMin"
+          },
+          {
+            "$ref": "#/components/schemas/SloStatV2DtoMax"
+          },
+          {
+            "$ref": "#/components/schemas/SloStatV2DtoMean"
+          },
+          {
+            "$ref": "#/components/schemas/SloStatV2DtoStandardDeviation"
+          },
+          {
+            "$ref": "#/components/schemas/SloStatV2DtoPercentile"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "percentile": "#/components/schemas/SloStatV2DtoPercentile",
+            "mean": "#/components/schemas/SloStatV2DtoMean",
+            "min": "#/components/schemas/SloStatV2DtoMin",
+            "max": "#/components/schemas/SloStatV2DtoMax",
+            "standardDeviation": "#/components/schemas/SloStatV2DtoStandardDeviation"
+          }
+        }
+      },
+      "SloStatV2DtoMax": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloNoFieldV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloStatV2DtoMixin"
+          }
+        ]
+      },
+      "SloStatV2DtoMean": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloNoFieldV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloStatV2DtoMixin"
+          }
+        ]
+      },
+      "SloStatV2DtoMin": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloNoFieldV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloStatV2DtoMixin"
+          }
+        ]
+      },
+      "SloStatV2DtoMixin": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "SloStatV2DtoPercentile": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloPercentileV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloStatV2DtoMixin"
+          }
+        ]
+      },
+      "SloStatV2DtoStandardDeviation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SloNoFieldV2Dto"
+          },
+          {
+            "$ref": "#/components/schemas/SloStatV2DtoMixin"
+          }
+        ]
+      },
+      "SloStatusV2Dto": {
+        "type": "string",
+        "enum": [
+          "all",
+          "ok",
+          "ko"
+        ]
+      },
+      "SloValueConditionV2Dto": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      },
+      "SloVitalV2Dto": {
+        "type": "object",
+        "properties": {
+          "vital": {
+            "$ref": "#/components/schemas/SloWebVitalV2Dto"
+          },
+          "stat": {
+            "$ref": "#/components/schemas/SloStatV2Dto"
+          }
+        },
+        "required": [
+          "stat",
+          "vital"
+        ]
+      },
+      "SloWebVitalV2Dto": {
+        "type": "string",
+        "enum": [
+          "lcp",
+          "inp",
+          "cls",
+          "fcp",
+          "ttfb"
         ]
       },
       "SourceItem": {
